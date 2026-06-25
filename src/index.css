@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* --- CONFIGURACIÓN GENERAL DEL DASHBOARD --- */
+body {
+    background-color: #f8fafc; 
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    margin: 0;
+    padding: 40px 20px;
+    color: #0f172a; 
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.05em;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* --- FORMULARIO ESTILO TARJETA FLOTANTE --- */
+.form-container {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 35px;
+}
+
+.form-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+}
+
+/* Inputs estilizados con transiciones suaves */
+.form-inline input[type="text"] {
+    font-family: inherit;
+    padding: 12px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 220px;
+    font-size: 0.95rem;
+    color: #334155;
+    background-color: #f8fafc;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Estado de Enfoque (Focus) moderno con anillo de luz */
+.form-inline input[type="text"]:focus {
+    outline: none;
+    border-color: #6366f1; /* Índigo */
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+/* Control de validaciones erróneas */
+.form-inline input[type="text"].input-error {
+    border-color: #f43f5e;
+    background-color: #fff1f2;
+}
+
+.form-inline input[type="text"].input-error:focus {
+    box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.15);
+}
+
+.error-text {
+    color: #e11d48;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: block;
+    margin-top: 10px;
+    padding-left: 4px;
+}
+
+/* Checkbox estilizado */
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-container input[type="checkbox"] {
+    accent-color: #6366f1; 
+    width: 16px;
+    height: 16px;
+}
+
+/* Botón de acción principal */
+.btn-add {
+    font-family: inherit;
+    background-color: #0f172a;
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: all 0.2s ease;
+}
+
+.btn-add:hover {
+    background-color: #1e293b;
+    transform: translateY(-1px);
+}
+
+.btn-add:active {
+    transform: translateY(0);
+}
+
+/* --- GRILLA DE COMPONENTES (RESPONSIVE CONSTANTE) --- */
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr); /* 1 columna en móviles */
+    gap: 24px;
+}
+
+@media (min-width: 992px) {
+    .notes-grid {
+        grid-template-columns: repeat(4, 1fr); /* 4 columnas exactas en pantallas grandes */
+    }
+}
+
+/* --- NUEVAS TARJETAS PREMIUM (POST-IT MUTADO) --- */
+.post-it {
+    position: relative;
+    background-color: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+    min-height: 180px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Micro-interacción: La tarjeta levita suavemente al pasar el mouse */
+.post-it:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.06);
+    border-color: #cbd5e1;
+}
+
+/* Título de la Nota */
+.post-it h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1e293b;
+    padding-right: 20px;
+    line-height: 1.4;
+}
+
+/* Cuerpo del texto */
+.post-it p {
+    margin: 0;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #64748b; 
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+/* --- VARIACIÓN: NOTAS IMPORTANTES DESTACADAS EN ROJO PREMIUM --- */
+
+.post-it.important {
+    background-color: #f43f5e; 
+    border-color: #e11d48;
+    box-shadow: 0 10px 15px -3px rgba(244, 63, 94, 0.2);
+}
+
+/* Adaptamos los textos internos cuando la tarjeta pasa a ser importante (fondo rojo) */
+.post-it.important h3 {
+    color: #ffffff;
+}
+
+.post-it.important p {
+    color: #ffe4e6; 
+}
+
+/* Botón de eliminación (X) minimalista */
+.btn-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background-color: #f1f5f9;
+    border: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #64748b;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-close:hover {
+    background-color: #ffe4e6;
+    color: #ef4444;
+    transform: scale(1.1);
+}
+
+/* Ajuste del botón cerrar en tarjetas importantes */
+.post-it.important .btn-close {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.post-it.important .btn-close:hover {
+    background-color: #ffffff;
+    color: #f43f5e;
+}
